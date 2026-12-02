@@ -1,0 +1,84 @@
+{
+ "private": {
+  "path": "data/cicids2018/s_*.csv",
+  "nets": [
+   "172.31.0.0/16"
+  ],
+  "internal_internal": "initiator"
+ },
+ "public": {
+  "path": "data/cicids2017/p17_*.csv"
+ },
+ "test_frac": 0.3,
+ "host_split_benign_only": true,
+ "benign_label": "BENIGN",
+ "nonmember_frac": 0.3,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "epsilons": [
+  0.5,
+  1.0,
+  2.0,
+  4.0,
+  8.0
+ ],
+ "methods": [
+  "smote",
+  "hybrid_tree",
+  "hybrid_public",
+  "dpctgan_record",
+  "hybrid",
+  "ctgan"
+ ],
+ "classifiers": [
+  "rf",
+  "xgb"
+ ],
+ "minority_share": 0.01,
+ "max_train_attack_per_class": 3000,
+ "n_synth": 60000,
+ "canaries": {
+  "n": 100,
+  "flows": 200,
+  "template": "members"
+ },
+ "attack_model": {
+  "groups_per_batch": 256,
+  "epochs": 30
+ },
+ "model": {
+  "flows_per_host": 32,
+  "groups_per_batch": 32,
+  "epochs": 100,
+  "pretrain_epochs": 30,
+  "lr_d": 0.0005,
+  "lr_g": 0.0005,
+  "device": "cuda",
+  "verbose": true
+ },
+ "method_overrides": {
+  "ctgan": {
+   "epochs": 50
+  },
+  "dpctgan_record": {
+   "epochs": 10
+  }
+ },
+ "out": "results/main_run/main_run.jsonl",
+ "method_epsilons": {
+  "hybrid": [
+   1.0,
+   4.0
+  ]
+ },
+ "tree_model": {
+  "n_bins": 6,
+  "prior": 0.5
+ },
+ "repair": true
+}

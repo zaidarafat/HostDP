@@ -1,0 +1,28 @@
+== canary AUC by method/eps (5 seeds); null 0.5, sd~0.03
+ctgan           eps=inf  mean 0.537 sd 0.033 | per seed [0.549, 0.547, 0.58, 0.5, 0.507] | t-test vs 0.5 p=0.067 | tpr@1%fpr 0.015
+dpctgan_record  eps=1.0  mean 0.513 sd 0.034 | per seed [0.527, 0.541, 0.544, 0.474, 0.479] | t-test vs 0.5 p=0.44 | tpr@1%fpr 0.012
+dpctgan_record  eps=8.0  mean 0.525 sd 0.031 | per seed [0.54, 0.546, 0.555, 0.485, 0.499] | t-test vs 0.5 p=0.15 | tpr@1%fpr 0.020
+hybrid_tree     eps=1.0  mean 0.511 sd 0.032 | per seed [0.532, 0.523, 0.545, 0.478, 0.474] | t-test vs 0.5 p=0.5 | tpr@1%fpr 0.010
+hybrid_tree     eps=8.0  mean 0.507 sd 0.039 | per seed [0.524, 0.525, 0.554, 0.472, 0.461] | t-test vs 0.5 p=0.7 | tpr@1%fpr 0.023
+== per-seed mean canary across all private/nonprivate synth methods
+{0: 0.535, 1: 0.537, 2: 0.556, 3: 0.482, 4: 0.484}
+== paired
+hybrid_tree - dpctgan_record | canary | n=10 | mean -0.010 sd 0.014 | wilcoxon p=0.084
+ctganinf - hybrid_tree1.0 | canary | n=5 | mean +0.026 sd 0.008 | wilcoxon p=0.062
+ctganinf - hybrid_tree8.0 | canary | n=5 | mean +0.029 sd 0.010 | wilcoxon p=0.062
+ctganinf - dpctgan_record1.0 | canary | n=5 | mean +0.024 sd 0.011 | wilcoxon p=0.062
+ctganinf - dpctgan_record8.0 | canary | n=5 | mean +0.012 sd 0.009 | wilcoxon p=0.062
+hybrid_tree - dpctgan_record | f1_rf | n=10 | mean +0.008 sd 0.064 | wilcoxon p=1
+hybrid_tree - dpctgan_record | f1_xgb | n=10 | mean +0.001 sd 0.059 | wilcoxon p=0.85
+hybrid_tree - dpctgan_record | min_rf | n=10 | mean +0.110 sd 0.140 | wilcoxon p=0.064
+hybrid_tree - dpctgan_record | benign_rf | n=10 | mean -0.016 sd 0.013 | wilcoxon p=0.002
+hybrid_tree - dpctgan_record | b_w1 | n=10 | mean +0.164 sd 0.021 | wilcoxon p=0.002
+hybrid_tree - dpctgan_record | b_corr | n=10 | mean +0.223 sd 0.040 | wilcoxon p=0.002
+== utility/fidelity means
+                    f1_rf  f1_xgb  min_rf  benign_rf   b_w1  b_corr  b_tvd_port  b_tvd_proto  rec_mia  host_mia
+m              eps                                                                                             
+ctgan          inf  0.839   0.829   0.792      0.994  0.093   0.057       0.136        0.033    0.504     0.504
+dpctgan_record 1.0  0.585   0.582   0.174      0.995  0.113   0.072       0.138        0.028    0.505     0.503
+               8.0  0.677   0.658   0.382      0.994  0.103   0.066       0.135        0.027    0.502     0.502
+hybrid_tree    1.0  0.573   0.559   0.359      0.985  0.292   0.330       0.428        0.181    0.498     0.500
+               8.0  0.706   0.684   0.418      0.970  0.252   0.254       0.471        0.081    0.499     0.500

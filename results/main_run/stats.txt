@@ -1,0 +1,31 @@
+== hybrid_tree vs dpctgan_record (all eps)
+hybrid_tree - dpctgan_record | f1_rf        | n=15 | mean diff +0.001 | sd 0.085 | p=0.64
+hybrid_tree - dpctgan_record | f1_xgb       | n=15 | mean diff -0.008 | sd 0.055 | p=0.64
+hybrid_tree - dpctgan_record | min_rf       | n=15 | mean diff -0.021 | sd 0.167 | p=0.72
+hybrid_tree - dpctgan_record | benign_rf    | n=15 | mean diff -0.020 | sd 0.017 | p=0.00018
+hybrid_tree - dpctgan_record | canary       | n=15 | mean diff -0.022 | sd 0.026 | p=0.0067
+hybrid_tree - dpctgan_record | b_w1         | n=15 | mean diff +0.164 | sd 0.032 | p=6.1e-05
+hybrid_tree - dpctgan_record | b_corr       | n=15 | mean diff +0.237 | sd 0.049 | p=6.1e-05
+== hybrid_tree vs hybrid_public (same attack model; public = null for canary)
+hybrid_tree - hybrid_public | f1_rf        | n=22 | mean diff +0.039 | sd 0.060 | p=0.03
+hybrid_tree - hybrid_public | min_rf       | n=22 | mean diff +0.081 | sd 0.085 | p=0.00062
+hybrid_tree - hybrid_public | benign_rf    | n=22 | mean diff -0.008 | sd 0.025 | p=0.32
+hybrid_tree - hybrid_public | canary       | n=22 | mean diff +0.061 | sd 0.051 | p=5.2e-05
+hybrid_tree - hybrid_public | b_w1         | n=22 | mean diff -0.041 | sd 0.029 | p=2.4e-06
+hybrid_tree - hybrid_public | b_corr       | n=22 | mean diff +0.179 | sd 0.048 | p=4.8e-07
+hybrid_tree - hybrid_public | b_tvd_port   | n=22 | mean diff +0.069 | sd 0.031 | p=4.8e-07
+hybrid_tree - hybrid_public | b_tvd_proto  | n=22 | mean diff -0.052 | sd 0.068 | p=0.0066
+== dpctgan_record vs hybrid_public (canary excess over null)
+dpctgan_record - hybrid_public | canary       | n=15 | mean diff +0.088 | sd 0.030 | p=6.1e-05
+== hybrid (CTGAN benign) vs hybrid_tree, eps 1 & 4
+hybrid - hybrid_tree | f1_rf        | n= 6 | mean diff -0.072 | sd 0.026 | p=0.031
+hybrid - hybrid_tree | min_rf       | n= 6 | mean diff +0.115 | sd 0.067 | p=0.031
+hybrid - hybrid_tree | benign_rf    | n= 6 | mean diff -0.347 | sd 0.157 | p=0.031
+hybrid - hybrid_tree | b_w1         | n= 6 | mean diff +0.164 | sd 0.062 | p=0.031
+hybrid - hybrid_tree | b_corr       | n= 6 | mean diff +0.031 | sd 0.052 | p=0.16
+hybrid - hybrid_tree | canary       | n= 6 | mean diff -0.025 | sd 0.053 | p=0.56
+== canary excess over per-seed public null, mean over eps and seeds
+hybrid_tree {0.5: 0.059, 1.0: 0.068, 2.0: 0.06, 4.0: 0.067, 8.0: 0.073} overall 0.065
+dpctgan_record {0.5: 0.078, 1.0: 0.095, 2.0: 0.087, 4.0: 0.088, 8.0: 0.09} overall 0.088
+hybrid {1.0: 0.042, 4.0: 0.047} overall 0.045
+ctgan {inf: 0.097} overall 0.097
